@@ -19,8 +19,6 @@ def display(p1, p2, field, i, j, ki, kj) :
         for j_ in range(len(field)) :
             if field[i_][j_] == "#" :
                 pygame.draw.rect(screen, GREEN, (30 + j_*7, 10 + i_*7 , 6, 6))
-            else :
-                pygame.draw.rect(screen, WHITE, (30 + j_*7, 10 + i_*7 , 6, 6))
 
     if kj > 0 :
         coord = ((i, j), (i+ki, j+kj), (i+ki+kj, j-ki+kj), (i+kj, j-ki))
@@ -28,9 +26,9 @@ def display(p1, p2, field, i, j, ki, kj) :
             p2 += 1
             if not ki :
                 p1 += 1
-            pygame.draw.polygon(screen, (0, 0, 255), [(30+c[1]*7 + 3.5, 10+c[0]*7 + 3.5) for c in coord], 2)
+            pygame.draw.polygon(screen, (0, 0, 255), [(30+c[1]*7 + 3.5, 10+c[0]*7 + 3.5) for c in coord], 4)
         else :
-            pygame.draw.polygon(screen, (255, 0, 0), [(30+c[1]*7 + 3.5, 10+c[0]*7 + 3.5) for c in coord], 2)
+            pygame.draw.polygon(screen, (255, 0, 0), [(30+c[1]*7 + 3.5, 10+c[0]*7 + 3.5) for c in coord], 4)
 
     text = my_font.render(f"Part 1: {p1}", False, (255, 255, 255))
     screen.blit(text, (1040, screen.get_height()/2 - 35))
@@ -60,7 +58,6 @@ def animate2() :
                     kj = kkj - j
                     if max(1, ki-j) <= kj < min(len(field[0])-j, len(field) - i - ki) :
                         nb_p1, nb_p2 = display(nb_p1, nb_p2, field, i, j, ki, kj)
-    print(nb_p1, nb_p2)
     return True
 
 run = True
